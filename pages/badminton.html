@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Badminton — Jiana Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .court-hero {
+      position:relative;
+      min-height:460px;
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      margin:48px 0;
+      background:linear-gradient(135deg,var(--surface),rgba(127,166,136,.06));
+      border:1px solid rgba(127,166,136,.12);
+    }
+    /* SVG badminton court decoration */
+    .court-art {
+      position:absolute;right:0;top:0;bottom:0;width:55%;
+      opacity:.07;
+    }
+    .court-content {
+      position:relative;z-index:2;
+      padding:60px;
+      max-width:600px;
+    }
+
+    .stat-row {
+      display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+      margin:48px 0;
+    }
+    .stat-box {
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      padding:32px 20px;
+      text-align:center;
+      transition:border-color .3s,transform .3s;
+    }
+    .stat-box:hover {
+      border-color:rgba(127,166,136,.3);
+      transform:translateY(-4px);
+    }
+    .stat-box .num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.8rem;font-weight:300;
+      color:var(--sage);line-height:1;
+    }
+    .stat-box .label {
+      font-size:.72rem;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--muted);
+      margin-top:8px;
+    }
+
+    .skills-grid {
+      display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+      margin-top:40px;
+    }
+    .skill-bar-wrap {
+      background:var(--card);border:1px solid var(--border);
+      border-radius:var(--radius);padding:24px;
+    }
+    .skill-label {
+      display:flex;justify-content:space-between;
+      font-size:.82rem;color:var(--cream);
+      margin-bottom:12px;font-weight:500;
+    }
+    .skill-pct { color:var(--sage); }
+    .skill-track {
+      height:4px;background:rgba(255,255,255,.06);
+      border-radius:2px;overflow:hidden;
+    }
+    .skill-fill {
+      height:100%;border-radius:2px;
+      background:linear-gradient(90deg,var(--sage),rgba(127,166,136,.5));
+      width:0;transition:width 1.4s cubic-bezier(.22,1,.36,1);
+    }
+    .skill-fill.anim { width:var(--w); }
+
+    .shuttle-split {
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:80px;align-items:center;margin:80px 0 0;
+    }
+    .shuttle-img {
+      height:520px;border-radius:40px 200px 40px 200px;
+      overflow:hidden;border:1px solid rgba(127,166,136,.15);
+    }
+    .shuttle-img img {
+      width:100%;height:100%;
+      object-fit:cover;object-position:top;
+      transition:transform .7s ease;
+    }
+    .shuttle-img:hover img { transform:scale(1.04); }
+
+    .mindset-list {
+      display:flex;flex-direction:column;gap:12px;margin-top:28px;
+    }
+    .mindset-item {
+      display:flex;gap:16px;padding:18px 22px;
+      background:var(--card);border:1px solid var(--border);
+      border-radius:14px;transition:border-color .3s,transform .3s;
+    }
+    .mindset-item:hover {
+      border-color:rgba(127,166,136,.25);transform:translateX(5px);
+    }
+    .mindset-num {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.6rem;color:rgba(127,166,136,.4);
+      line-height:1;flex-shrink:0;
+    }
+    .mindset-text strong {
+      display:block;color:var(--cream);
+      font-size:.92rem;font-weight:600;margin-bottom:2px;
+    }
+    .mindset-text span {
+      font-size:.82rem;color:var(--muted);line-height:1.5;
+    }
+
+    @media(max-width:768px){
+      .stat-row { grid-template-columns:repeat(2,1fr); }
+      .skills-grid { grid-template-columns:1fr; }
+      .shuttle-split { grid-template-columns:1fr;gap:40px; }
+      .court-content { padding:32px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">J<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="cooking.html">Cooking</a></li>
+      <li><a href="badminton.html" class="active">Badminton</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+
+      <div style="padding:80px 0 0;">
+        <div class="eyebrow reveal">Badminton</div>
+        <h1 class="display-title reveal delay-1">
+          On the court,<br/>she plays like <em>she flies</em>.
+        </h1>
+        <div class="divider reveal delay-2"></div>
+        <p class="body-text reveal delay-2">
+          Badminton isn't just a sport for Jiana — it's where she's completely
+          herself. Fast reflexes, fierce focus, and a competitive spirit wrapped
+          in genuine warmth. She doesn't just play to win; she plays because
+          she loves the game.
+        </p>
+      </div>
+
+      <!-- Court hero card -->
+      <div class="court-hero reveal">
+        <!-- SVG court lines art -->
+        <svg class="court-art" viewBox="0 0 500 460" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="20" width="420" height="420" stroke="white" stroke-width="3"/>
+          <line x1="40" y1="230" x2="460" y2="230" stroke="white" stroke-width="2"/>
+          <line x1="250" y1="20" x2="250" y2="440" stroke="white" stroke-width="2"/>
+          <rect x="120" y="20" width="260" height="420" stroke="white" stroke-width="1.5"/>
+          <line x1="40" y1="100" x2="460" y2="100" stroke="white" stroke-width="1"/>
+          <line x1="40" y1="360" x2="460" y2="360" stroke="white" stroke-width="1"/>
+          <circle cx="250" cy="230" r="30" stroke="white" stroke-width="1.5"/>
+        </svg>
+        <div class="court-content">
+          <div class="eyebrow" style="color:var(--sage);">The Court</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--cream);line-height:1.15;margin:16px 0;">
+            Where precision<br/>meets <em style="color:var(--sage);">passion</em>
+          </h2>
+          <p style="font-size:.9rem;color:var(--muted);line-height:1.75;font-weight:300;max-width:420px;">
+            Every match is a conversation between speed and strategy.
+            Jiana speaks both fluently.
+          </p>
+          <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+            <span class="tag tag-sage">🏸 Singles Player</span>
+            <span class="tag tag-sage">⚡ Fast Reflexes</span>
+            <span class="tag tag-sage">🎯 Precise Smashes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-row">
+        <div class="stat-box reveal delay-1">
+          <div class="num" data-count="3">0</div>
+          <div class="label">Years Playing</div>
+        </div>
+        <div class="stat-box reveal delay-2">
+          <div class="num" data-count="5">0</div>
+          <div class="label">Hrs / Week</div>
+        </div>
+        <div class="stat-box reveal delay-3">
+          <div class="num" data-count="1">0</div>
+          <div class="label">Favourite Sport</div>
+        </div>
+        <div class="stat-box reveal delay-4">
+          <div class="num" data-count="100">0</div>
+          <div class="label">% Heart Given</div>
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div class="reveal" style="margin-bottom:80px;">
+        <div class="eyebrow">On Court</div>
+        <h2 class="section-title">Her <em>strengths</em></h2>
+        <div class="skills-grid">
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Smash Power</span><span class="skill-pct">88%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:88%;"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Court Speed</span><span class="skill-pct">92%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:92%;"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Drop Shots</span><span class="skill-pct">80%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:80%;"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Mental Focus</span><span class="skill-pct">95%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:95%;"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Footwork</span><span class="skill-pct">85%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:85%;"></div></div>
+          </div>
+          <div class="skill-bar-wrap">
+            <div class="skill-label"><span>Serves</span><span class="skill-pct">78%</span></div>
+            <div class="skill-track"><div class="skill-fill" style="--w:78%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split: image + mindset -->
+      <div class="shuttle-split">
+        <div class="shuttle-img reveal">
+          <img src="../images/p6.jpg" alt="Jiana athlete"/>
+        </div>
+        <div class="reveal delay-2">
+          <div class="eyebrow">Mindset</div>
+          <h2 class="section-title">How she<br/><em>competes</em></h2>
+          <div class="divider"></div>
+          <p class="body-text">She plays with all of herself — not just her body, but her mind. These are the principles that guide her game.</p>
+          <div class="mindset-list">
+            <div class="mindset-item">
+              <span class="mindset-num">01</span>
+              <div class="mindset-text">
+                <strong>Never Give Up a Point Early</strong>
+                <span>Every rally is worth fighting for. She runs for every shuttle.</span>
+              </div>
+            </div>
+            <div class="mindset-item">
+              <span class="mindset-num">02</span>
+              <div class="mindset-text">
+                <strong>Play Smart, Not Just Hard</strong>
+                <span>Power matters. Placement matters more.</span>
+              </div>
+            </div>
+            <div class="mindset-item">
+              <span class="mindset-num">03</span>
+              <div class="mindset-text">
+                <strong>Enjoy the Game</strong>
+                <span>Win or lose, she leaves the court smiling. That's the point.</span>
+              </div>
+            </div>
+            <div class="mindset-item">
+              <span class="mindset-num">04</span>
+              <div class="mindset-text">
+                <strong>Respect the Opponent</strong>
+                <span>Every opponent makes her better. She remembers that.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="reveal" style="padding:60px 0 80px;">
+        <div class="quote-block" style="border-left-color:var(--sage);">
+          <p class="quote-text">"The shuttle doesn't care how you're feeling. You show up, you play, you leave everything on that court."</p>
+          <p class="quote-attr">— Jiana's court philosophy</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Jiana <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig" style="font-size:.75rem;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Animate skill bars on scroll
+    const fills = document.querySelectorAll('.skill-fill');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting) { e.target.classList.add('anim'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.3});
+    fills.forEach(f => obs.observe(f));
+  </script>
+</body>
+</html>

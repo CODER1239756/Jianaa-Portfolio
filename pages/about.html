@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Jiana Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+      padding: 80px 0 60px;
+    }
+    .about-img-stack { position:relative; }
+    .img-main {
+      width: 100%;
+      height: 580px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 200px 200px 40px 40px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+    .img-accent {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 200px; height: 240px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 24px;
+      border: 4px solid var(--bg);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    }
+    .trait-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .trait-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: border-color .3s, transform .3s;
+    }
+    .trait-row:hover {
+      border-color: rgba(201,168,76,.2);
+      transform: translateX(6px);
+    }
+    .trait-icon { font-size:1.5rem; width:36px; text-align:center; }
+    .trait-name { font-size:.95rem; color:var(--cream); font-weight:500; }
+    .trait-desc { font-size:.8rem; color:var(--muted); margin-top:2px; line-height:1.5; }
+
+    /* Birthday card */
+    .bday-card {
+      background: linear-gradient(135deg, var(--card), rgba(201,168,76,.08));
+      border: 1px solid rgba(201,168,76,.2);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin: 48px 0;
+    }
+    .bday-icon { font-size: 3.5rem; flex-shrink:0; }
+    .bday-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    @media(max-width:900px){
+      .about-hero { grid-template-columns:1fr; }
+      .img-main { height:420px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">J<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="cooking.html">Cooking</a></li>
+      <li><a href="badminton.html">Badminton</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+
+      <div class="about-hero">
+        <!-- Images -->
+        <div class="about-img-stack reveal">
+          <img class="img-main" src="../images/p5.jpg" alt="Jiana Garani"/>
+          <img class="img-accent" src="../images/p14.jpg" alt="Jiana at birthday"/>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <div class="eyebrow reveal">About Jiana</div>
+          <h1 class="display-title reveal delay-1">She's not just <em>beautiful</em> — she's everything.</h1>
+
+          <div class="divider reveal delay-2"></div>
+
+          <p class="body-text reveal delay-2" style="max-width:100%;">
+            Meet Jiana Garani — a 13-year-old with a curiosity that lights up every
+            room she walks into. Whether she's framing the perfect shot, stirring up
+            something delicious, or dominating the badminton court, Jiana does
+            everything with quiet intensity and effortless grace.
+          </p>
+
+          <p class="body-text reveal delay-3" style="max-width:100%;margin-top:16px;">
+            She's the kind of person people feel lucky to know. Kind to her core,
+            fiercely loyal to those she loves, and always, always herself — even when
+            the world tries to make her something else.
+          </p>
+
+          <!-- Birthday card -->
+          <div class="bday-card reveal delay-3">
+            <span class="bday-icon">🎂</span>
+            <div>
+              <div class="bday-num">March 12</div>
+              <div style="font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Date of Birth · A perfect day for a perfect person</div>
+            </div>
+          </div>
+
+          <!-- Traits -->
+          <div class="trait-list">
+            <div class="trait-row reveal delay-1">
+              <span class="trait-icon">💛</span>
+              <div>
+                <div class="trait-name">Kind</div>
+                <div class="trait-desc">The sort of kindness that shows up without being asked.</div>
+              </div>
+            </div>
+            <div class="trait-row reveal delay-2">
+              <span class="trait-icon">🌸</span>
+              <div>
+                <div class="trait-name">Sweet</div>
+                <div class="trait-desc">Genuine warmth in every interaction, every smile.</div>
+              </div>
+            </div>
+            <div class="trait-row reveal delay-3">
+              <span class="trait-icon">🔒</span>
+              <div>
+                <div class="trait-name">Loyal</div>
+                <div class="trait-desc">When she's your person, she's really your person.</div>
+              </div>
+            </div>
+            <div class="trait-row reveal delay-4">
+              <span class="trait-icon">❤️</span>
+              <div>
+                <div class="trait-name">Loving</div>
+                <div class="trait-desc">She loves deeply and fully — people feel it.</div>
+              </div>
+            </div>
+            <div class="trait-row reveal delay-5">
+              <span class="trait-icon">✨</span>
+              <div>
+                <div class="trait-name">Beautiful</div>
+                <div class="trait-desc">Inside and out — in ways that go far beyond what eyes can see.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="reveal" style="margin:60px 0;">
+        <div class="quote-block">
+          <p class="quote-text">
+            "She walks through life like she belongs in it fully — and she does."
+          </p>
+          <p class="quote-attr">— Written for Jiana Garani</p>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;padding-bottom:80px;">
+        <div class="reveal">
+          <div class="eyebrow">Her Story</div>
+          <h2 class="section-title" style="margin-bottom:40px;">Chapters of <em>Jiana</em></h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">March 12</div>
+              <div class="timeline-text">Born to Shine</div>
+              <div class="timeline-sub">The world got a little more beautiful on this day.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Early Days</div>
+              <div class="timeline-text">Picked Up a Camera</div>
+              <div class="timeline-sub">And started seeing the world in frames, light, and stories.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Kitchen</div>
+              <div class="timeline-text">First Time Cooking Solo</div>
+              <div class="timeline-sub">Turned chaos into flavor. Hasn't stopped since.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Court</div>
+              <div class="timeline-text">Fell in Love with Badminton</div>
+              <div class="timeline-sub">Fast, fierce, and completely in her element.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">Now</div>
+              <div class="timeline-text">Still Becoming</div>
+              <div class="timeline-sub">The best chapters are still being written.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal delay-2">
+          <div class="eyebrow">At a Glance</div>
+          <h2 class="section-title" style="margin-bottom:40px;">Quick <em>facts</em></h2>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Age</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);">13 years</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Birthday</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);">March 12 🎂</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Passion #1</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);">Photography 📸</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Passion #2</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);">Cooking 🍳</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Passion #3</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);">Badminton 🏸</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Instagram</span>
+              <a href="https://instagram.com/_jianaa_" target="_blank" style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--blush);">@_jianaa_</a>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;">
+              <span style="font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Vibe</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--cream);font-style:italic;">Perfectly herself ✨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Jiana <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig" style="font-size:.75rem;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

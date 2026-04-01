@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jiana Garani — Portfolio</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <style>
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 40px 60px;
+      max-width: 1180px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(4rem, 9vw, 8rem);
+      line-height: .95;
+      letter-spacing: -.02em;
+      color: var(--cream);
+    }
+    .hero-name .line2 { display:block; font-style:italic; color:var(--gold); }
+    .hero-name .surname {
+      display:block; font-size:.42em; font-style:normal;
+      font-weight:300; letter-spacing:.25em; text-transform:uppercase;
+      color:var(--muted); margin-top:12px;
+    }
+    .hero-photo-frame {
+      width:420px; height:560px;
+      border-radius:200px 200px 120px 120px;
+      overflow:hidden;
+      border:1px solid rgba(201,168,76,.18);
+      box-shadow:0 40px 100px rgba(0,0,0,.6);
+    }
+    .hero-photo-frame img { width:100%;height:100%;object-fit:cover;object-position:top; }
+    .hero-photo-frame::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(to bottom,transparent 55%,rgba(12,10,15,.5) 100%);
+    }
+    .hero-badge {
+      position:absolute; bottom:-20px; left:-20px;
+      background:var(--card); border:1px solid var(--border);
+      border-radius:20px; padding:18px 24px;
+      display:flex; align-items:center; gap:14px;
+      box-shadow:0 16px 40px rgba(0,0,0,.4); z-index:3;
+      animation:fadeUp .8s ease 1.2s both;
+    }
+    .hero-badge .badge-icon { font-size:1.8rem; }
+    .hero-badge .badge-text { font-size:.78rem; line-height:1.4; }
+    .hero-badge .badge-text strong { display:block; color:var(--cream); font-size:.92rem; }
+    .hero-badge .badge-text span { color:var(--muted); }
+    .scroll-hint {
+      position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--dim);
+    }
+    .scroll-line { width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)} }
+
+    .marquee-strip { overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;position:relative;z-index:2; }
+    .marquee-item { display:flex;align-items:center;gap:12px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);font-weight:500; }
+    .marquee-dot { width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0; }
+
+    /* FEATURED: 3-col hero grid */
+    .featured-grid { display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px; }
+    .fg-tall { grid-row:span 2; }
+    .fg-item { border-radius:20px;overflow:hidden;position:relative;cursor:none; }
+    .fg-item img { width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s ease; }
+    .fg-item:hover img { transform:scale(1.06); }
+    .fg-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,15,.8),transparent 45%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:20px; }
+    .fg-item:hover .fg-overlay { opacity:1; }
+    .fg-label { font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:var(--cream); }
+
+    /* PHOTOGRAPHY STRIP */
+    .photo-strip { display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px; }
+    .ps-item { height:220px;border-radius:16px;overflow:hidden;position:relative;cursor:none; }
+    .ps-item img { width:100%;height:100%;object-fit:cover;transition:transform .6s ease; }
+    .ps-item:hover img { transform:scale(1.08); }
+    .ps-overlay { position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,15,.75),transparent 40%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:14px; }
+    .ps-item:hover .ps-overlay { opacity:1; }
+    .ps-label { font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600; }
+
+    .about-teaser { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center; }
+
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; }
+      .hero-photo-frame { width:300px;height:400px; }
+      .featured-grid { grid-template-columns:1fr 1fr;grid-template-rows:auto; }
+      .fg-tall { grid-row:span 1; }
+      .photo-strip { grid-template-columns:repeat(2,1fr); }
+      .about-teaser { grid-template-columns:1fr;gap:40px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <nav>
+    <a href="index.html" class="nav-logo">J<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/photography.html">Photography</a></li>
+      <li><a href="pages/cooking.html">Cooking</a></li>
+      <li><a href="pages/badminton.html">Badminton</a></li>
+      <li><a href="pages/connect.html">Connect</a></li>
+    </ul>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- HERO -->
+    <div style="position:relative;">
+      <div class="hero">
+        <div>
+          <div class="hero-kicker eyebrow">Portfolio · 2025</div>
+          <h1 class="hero-name">
+            <span>Jiana</span>
+            <span class="line2">Garani</span>
+            <span class="surname">Photographer · Chef · Athlete</span>
+          </h1>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;" class="hero-tagline">
+            <span class="tag tag-gold">📸 Photography</span>
+            <span class="tag tag-blush">🍳 Cooking</span>
+            <span class="tag tag-sage">🏸 Badminton</span>
+          </div>
+          <p class="body-text hero-tagline" style="margin-top:28px;font-size:.95rem;">
+            Capturing golden hours through a lens, creating warmth in the kitchen,
+            and flying across the court — this is Jiana Garani's world.
+          </p>
+          <div class="divider hero-tagline"></div>
+          <div class="hero-actions" style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="pages/photography.html" class="btn btn-gold">View Photography</a>
+            <a href="pages/about.html" class="btn btn-outline">About Jiana</a>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;position:relative;">
+          <div style="position:relative;">
+            <div class="hero-photo-frame hero-photo">
+              <img src="images/p5.jpg" alt="Jiana Garani"/>
+            </div>
+            <div class="hero-badge">
+              <span class="badge-icon">🎂</span>
+              <span class="badge-text">
+                <strong>March 12th</strong>
+                <span>Born to shine ✨</span>
+              </span>
+            </div>
+            <div style="position:absolute;top:-16px;right:-16px;background:var(--card);border:1px solid rgba(201,168,76,.25);border-radius:12px;padding:10px 16px;font-size:.75rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-weight:600;animation:fadeIn .8s ease 1.5s both;">Kind &amp; Creative</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint hero-scroll-hint">
+        <div class="scroll-line"></div><span>Scroll</span>
+      </div>
+    </div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-track" style="gap:48px;">
+        <span class="marquee-item"><span class="marquee-dot"></span>Photography</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Badminton</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cooking</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Golden Hours</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Jiana Garani</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>March 12th</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Night Skies</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Beach Sunsets</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Photography</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Badminton</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Cooking</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Golden Hours</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Jiana Garani</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>March 12th</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Night Skies</span>
+        <span class="marquee-item"><span class="marquee-dot"></span>Beach Sunsets</span>
+      </div>
+    </div>
+
+    <!-- FEATURED WORK -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div>
+            <div class="eyebrow">Featured</div>
+            <h2 class="section-title">A glimpse of <em>her world</em></h2>
+          </div>
+          <a href="pages/photography.html" class="btn btn-outline" style="font-size:.78rem;">Full Gallery →</a>
+        </div>
+
+        <div class="featured-grid reveal delay-1">
+          <div class="fg-item fg-tall">
+            <img src="images/p5.jpg" alt="Jiana — evening"/>
+            <div class="fg-overlay"><span class="fg-label">Golden Evening</span></div>
+          </div>
+          <div class="fg-item">
+            <img src="images/p10.jpg" alt="Sunset" style="object-position:center;"/>
+            <div class="fg-overlay"><span class="fg-label">Fiery Sunset</span></div>
+          </div>
+          <div class="fg-item">
+            <img src="images/p14.jpg" alt="Birthday" style="object-position:center;"/>
+            <div class="fg-overlay"><span class="fg-label">Celebration</span></div>
+          </div>
+          <div class="fg-item">
+            <img src="images/p8.jpg" alt="Beach" style="object-position:center;"/>
+            <div class="fg-overlay"><span class="fg-label">Shoreline</span></div>
+          </div>
+          <div class="fg-item">
+            <img src="images/p11.jpg" alt="City dusk" style="object-position:center;"/>
+            <div class="fg-overlay"><span class="fg-label">City at Dusk</span></div>
+          </div>
+        </div>
+
+        <!-- Photography strip -->
+        <div class="photo-strip reveal delay-2" style="margin-top:16px;">
+          <div class="ps-item">
+            <img src="images/p12.jpg" alt="Night clouds" style="object-position:center;"/>
+            <div class="ps-overlay"><span class="ps-label">Night Clouds</span></div>
+          </div>
+          <div class="ps-item">
+            <img src="images/p9.jpg" alt="Jiana swag cap"/>
+            <div class="ps-overlay"><span class="ps-label">#Swag</span></div>
+          </div>
+          <div class="ps-item">
+            <img src="images/p13.jpg" alt="Beach waves" style="object-position:center;"/>
+            <div class="ps-overlay"><span class="ps-label">Waves</span></div>
+          </div>
+          <div class="ps-item">
+            <img src="images/p6.jpg" alt="Birthday fun"/>
+            <div class="ps-overlay"><span class="ps-label">Birthday Vibes</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT TEASER -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="shimmer-bar" style="margin-bottom:80px;"></div>
+        <div class="about-teaser">
+          <div class="reveal">
+            <div class="eyebrow">About</div>
+            <h2 class="section-title">Kind soul,<br/><em>fierce heart</em></h2>
+            <div class="divider"></div>
+            <p class="body-text">Jiana Garani is 13 years old with a photographer's eye for beauty — whether that's a fiery sunset over the ocean, a moody city skyline, or the light falling just right on someone she loves.</p>
+            <p class="body-text" style="margin-top:16px;">Sweet, loyal, and endlessly creative — she's the kind of person who makes every room feel warmer just by being in it.</p>
+            <div style="margin-top:32px;"><a href="pages/about.html" class="btn btn-gold">Read More</a></div>
+          </div>
+          <div class="reveal delay-2">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;">
+                <div class="stat-num" data-count="10">0</div>
+                <div style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;">Photos Here</div>
+              </div>
+              <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 24px;text-align:center;">
+                <div class="stat-num" data-count="13">0</div>
+                <div style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;">Years Young</div>
+              </div>
+              <div style="background:var(--card);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:32px 24px;text-align:center;grid-column:span 2;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--gold);">"She sees beauty where others walk past it."</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <div class="reveal" style="margin-bottom:48px;">
+          <div class="eyebrow">Interests</div>
+          <h2 class="section-title">Three worlds,<br/><em>one person</em></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+          <a href="pages/photography.html">
+            <div class="interest-card gold-glow reveal delay-1">
+              <span class="interest-icon">📸</span>
+              <h3>Photography</h3>
+              <p>Sunsets, night skies, city silhouettes — she photographs the world the way poets write about it.</p>
+              <span class="tag tag-gold" style="margin-top:auto;">Explore →</span>
+            </div>
+          </a>
+          <a href="pages/cooking.html">
+            <div class="interest-card blush-glow reveal delay-2">
+              <span class="interest-icon">🍳</span>
+              <h3>Cooking</h3>
+              <p>In the kitchen, she turns simple ingredients into something extraordinary, just like herself.</p>
+              <span class="tag tag-blush" style="margin-top:auto;">Explore →</span>
+            </div>
+          </a>
+          <a href="pages/badminton.html">
+            <div class="interest-card sage-glow reveal delay-3">
+              <span class="interest-icon">🏸</span>
+              <h3>Badminton</h3>
+              <p>Fast, focused, and fearless — on the court she plays with her whole heart.</p>
+              <span class="tag tag-sage" style="margin-top:auto;">Explore →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <div class="footer-name">Jiana <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig" style="font-size:.75rem;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

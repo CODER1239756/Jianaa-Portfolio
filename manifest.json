@@ -1,0 +1,93 @@
+{
+  "site": "Jiana Garani Portfolio",
+  "subject": "Jiana Garani",
+  "built": "2026-04-01T02:56:33.078329",
+  "pages": [
+    {
+      "file": "index.html",
+      "title": "Jiana Garani — Portfolio",
+      "sections": 3,
+      "size_kb": 16.6
+    },
+    {
+      "file": "pages/about.html",
+      "title": "About — Jiana Garani",
+      "sections": 0,
+      "size_kb": 12.4
+    },
+    {
+      "file": "pages/photography.html",
+      "title": "Photography — Jiana Garani",
+      "sections": 0,
+      "size_kb": 14.9
+    },
+    {
+      "file": "pages/cooking.html",
+      "title": "Cooking — Jiana Garani",
+      "sections": 0,
+      "size_kb": 10.2
+    },
+    {
+      "file": "pages/badminton.html",
+      "title": "Badminton — Jiana Garani",
+      "sections": 0,
+      "size_kb": 12.6
+    },
+    {
+      "file": "pages/connect.html",
+      "title": "Connect — Jiana Garani",
+      "sections": 0,
+      "size_kb": 8.6
+    }
+  ],
+  "assets": [
+    {
+      "path": "css/style.css",
+      "exists": true,
+      "size_kb": 11.2,
+      "status": "✅ OK"
+    },
+    {
+      "path": "css/animations.css",
+      "exists": true,
+      "size_kb": 9.6,
+      "status": "✅ OK"
+    },
+    {
+      "path": "js/main.js",
+      "exists": true,
+      "size_kb": 3.9,
+      "status": "✅ OK"
+    },
+    {
+      "path": "images/photo1.jpeg",
+      "exists": true,
+      "size_kb": 181.4,
+      "status": "✅ OK"
+    },
+    {
+      "path": "images/photo2.jpeg",
+      "exists": true,
+      "size_kb": 68.0,
+      "status": "✅ OK"
+    },
+    {
+      "path": "images/photo3.jpeg",
+      "exists": true,
+      "size_kb": 62.6,
+      "status": "✅ OK"
+    },
+    {
+      "path": "images/photo4.jpeg",
+      "exists": true,
+      "size_kb": 100.4,
+      "status": "✅ OK"
+    }
+  ],
+  "summary": {
+    "total_pages": 6,
+    "total_assets": 7,
+    "total_size_kb": 512.4,
+    "all_files_present": true
+  }
+}

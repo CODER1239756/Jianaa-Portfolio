@@ -1,0 +1,323 @@
+/* ══════════════════════════════════════
+   HERO ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes slideRight {
+  from { opacity:0; transform:translateX(-24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(.94); }
+  to   { opacity:1; transform:scale(1); }
+}
+
+/* ══════════════════════════════════════
+   FLOATING ORBS (background decoration)
+══════════════════════════════════════ */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat var(--dur,18s) ease-in-out var(--delay,0s) infinite alternate;
+}
+@keyframes orbFloat {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(var(--tx,20px), var(--ty,-30px)) scale(1.08); }
+}
+
+/* ══════════════════════════════════════
+   MARQUEE
+══════════════════════════════════════ */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════════════════
+   SHIMMER LINE
+══════════════════════════════════════ */
+.shimmer-bar {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--gold) 30%,
+    var(--blush) 60%,
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmerMove 3s linear infinite;
+}
+@keyframes shimmerMove {
+  from { background-position: -200% center; }
+  to   { background-position:  200% center; }
+}
+
+/* ══════════════════════════════════════
+   PHOTO HOVER EFFECTS
+══════════════════════════════════════ */
+.photo-zoom {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.photo-zoom img {
+  transition: transform .7s cubic-bezier(.22,1,.36,1);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.photo-zoom:hover img { transform: scale(1.06); }
+
+/* ══════════════════════════════════════
+   STAT COUNTER
+══════════════════════════════════════ */
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* ══════════════════════════════════════
+   INTEREST ICON CARDS
+══════════════════════════════════════ */
+.interest-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform .4s ease, border-color .4s, box-shadow .4s;
+  position: relative;
+  overflow: hidden;
+}
+.interest-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .4s;
+  border-radius: inherit;
+}
+.interest-card.gold-glow::before  { background: radial-gradient(circle at 30% 30%, rgba(201,168,76,.08), transparent 60%); }
+.interest-card.blush-glow::before { background: radial-gradient(circle at 30% 30%, rgba(212,132,154,.08), transparent 60%); }
+.interest-card.sage-glow::before  { background: radial-gradient(circle at 30% 30%, rgba(127,166,136,.08), transparent 60%); }
+
+.interest-card:hover { transform:translateY(-8px); box-shadow:0 24px 60px rgba(0,0,0,.5); }
+.interest-card:hover::before { opacity:1; }
+.interest-card:hover.gold-glow  { border-color:rgba(201,168,76,.25); }
+.interest-card:hover.blush-glow { border-color:rgba(212,132,154,.25); }
+.interest-card:hover.sage-glow  { border-color:rgba(127,166,136,.25); }
+
+.interest-icon {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+.interest-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+.interest-card p {
+  font-size: .88rem;
+  line-height: 1.75;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════
+   GALLERY GRID OVERLAYS
+══════════════════════════════════════ */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  cursor: none;
+}
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12,10,15,.85) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+.gallery-item:hover img { transform: scale(1.07); }
+.gallery-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--cream);
+  letter-spacing: .04em;
+}
+
+/* ══════════════════════════════════════
+   TIMELINE
+══════════════════════════════════════ */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 28px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--blush), transparent);
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 40px 28px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -4px; top: 8px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,168,76,.5);
+}
+.timeline-year {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.timeline-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--cream);
+  font-weight: 400;
+  line-height: 1.4;
+}
+.timeline-sub {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════
+   QUOTE BLOCK
+══════════════════════════════════════ */
+.quote-block {
+  position: relative;
+  padding: 48px 52px;
+  border-left: 2px solid var(--gold);
+  background: var(--card);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+.quote-block::before {
+  content: '\201C';
+  position: absolute;
+  top: -20px; left: 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  color: rgba(201,168,76,.12);
+  line-height: 1;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.5;
+  position: relative;
+}
+.quote-attr {
+  margin-top: 20px;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+}
+
+/* ══════════════════════════════════════
+   CONNECT / SOCIAL
+══════════════════════════════════════ */
+.social-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: all .3s ease;
+}
+.social-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212,132,154,.3);
+  box-shadow: 0 16px 40px rgba(0,0,0,.3);
+}
+.social-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   HERO SPECIFIC
+══════════════════════════════════════ */
+.hero-kicker {
+  opacity: 0;
+  animation: slideRight .8s ease .2s forwards;
+}
+.hero-name {
+  opacity: 0;
+  animation: fadeUp .9s cubic-bezier(.22,1,.36,1) .4s forwards;
+}
+.hero-tagline {
+  opacity: 0;
+  animation: fadeUp .9s ease .65s forwards;
+}
+.hero-actions {
+  opacity: 0;
+  animation: fadeUp .9s ease .85s forwards;
+}
+.hero-photo {
+  opacity: 0;
+  animation: scaleIn 1.1s cubic-bezier(.22,1,.36,1) .3s forwards;
+}
+.hero-scroll-hint {
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+}

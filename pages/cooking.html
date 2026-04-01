@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cooking — Jiana Garani</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/animations.css"/>
+  <style>
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform .4s, border-color .4s, box-shadow .4s;
+    }
+    .recipe-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(212,132,154,.25);
+      box-shadow: 0 24px 60px rgba(0,0,0,.4);
+    }
+    .recipe-img {
+      height: 200px;
+      background: linear-gradient(135deg, var(--surface), rgba(212,132,154,.08));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .recipe-img::after {
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to bottom,transparent 40%,rgba(12,10,15,.5));
+    }
+    .recipe-body { padding:28px; }
+    .recipe-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.35rem;color:var(--cream);margin-bottom:8px;
+    }
+    .recipe-desc { font-size:.85rem;color:var(--muted);line-height:1.65;font-weight:300; }
+    .recipe-meta {
+      display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;
+    }
+    .recipe-tag {
+      font-size:.7rem;padding:4px 12px;border-radius:50px;
+      border:1px solid var(--border);color:var(--muted);
+      letter-spacing:.08em;text-transform:uppercase;
+    }
+
+    .cook-split {
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:80px;align-items:center;margin:80px 0;
+    }
+    .cook-img {
+      height:500px;border-radius:200px 40px 200px 40px;
+      overflow:hidden;border:1px solid var(--border);
+    }
+    .cook-img img {
+      width:100%;height:100%;
+      object-fit:cover;object-position:top;
+      transition:transform .7s ease;
+    }
+    .cook-img:hover img { transform:scale(1.04); }
+
+    .ingr-list {
+      display:flex;flex-direction:column;gap:12px;margin-top:28px;
+    }
+    .ingr-item {
+      display:flex;align-items:center;gap:14px;
+      padding:14px 20px;background:var(--card);
+      border:1px solid var(--border);border-radius:12px;
+      font-size:.9rem;color:var(--muted);
+      transition:border-color .25s,color .25s;
+    }
+    .ingr-item:hover { border-color:rgba(212,132,154,.25);color:var(--cream); }
+    .ingr-icon { font-size:1.3rem;width:28px;text-align:center; }
+
+    @media(max-width:768px){
+      .recipe-grid { grid-template-columns:1fr; }
+      .cook-split { grid-template-columns:1fr;gap:40px; }
+      .cook-img { height:320px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+  <div class="orb-layer" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;"></div>
+
+  <nav>
+    <a href="../index.html" class="nav-logo">J<span>G</span></a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="photography.html">Photography</a></li>
+      <li><a href="cooking.html" class="active">Cooking</a></li>
+      <li><a href="badminton.html">Badminton</a></li>
+      <li><a href="connect.html">Connect</a></li>
+    </ul>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="container">
+
+      <div style="padding:80px 0 0;">
+        <div class="eyebrow reveal">Cooking</div>
+        <h1 class="display-title reveal delay-1">
+          In the kitchen,<br/>she makes <em>magic</em>.
+        </h1>
+        <div class="divider reveal delay-2"></div>
+        <p class="body-text reveal delay-2" style="max-width:600px;">
+          Cooking for Jiana isn't just about food — it's about creation,
+          warmth, and the joy of turning raw ingredients into something
+          people smile over. She approaches it the same way she approaches
+          everything: with care, creativity, and her whole heart.
+        </p>
+      </div>
+
+      <!-- Recipe cards -->
+      <div class="recipe-grid">
+        <div class="recipe-card reveal delay-1">
+          <div class="recipe-img">🍝</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Homestyle Pasta</h3>
+            <p class="recipe-desc">Slow-simmered, rich, and deeply comforting. The kind of pasta that reminds you of home even if you've never made it before.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 40 mins</span>
+              <span class="recipe-tag">🌶 Mild</span>
+              <span class="recipe-tag">Favourite</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-2">
+          <div class="recipe-img">🍰</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Vanilla Sponge Cake</h3>
+            <p class="recipe-desc">Light, fluffy, and just sweet enough. Jiana's cakes are the ones people request for every birthday.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 60 mins</span>
+              <span class="recipe-tag">🍬 Sweet</span>
+              <span class="recipe-tag">Bakes Well</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-3">
+          <div class="recipe-img">🥘</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Spiced Biryani</h3>
+            <p class="recipe-desc">Aromatic, layered with spice and warmth. Every pot tells a story of patience and perfection.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 90 mins</span>
+              <span class="recipe-tag">🌶 Spicy</span>
+              <span class="recipe-tag">Special</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-1">
+          <div class="recipe-img">🍵</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Masala Chai</h3>
+            <p class="recipe-desc">Strong, spiced, perfectly balanced. Her chai is the kind people stop mid-sip to appreciate.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 10 mins</span>
+              <span class="recipe-tag">☕ Warm</span>
+              <span class="recipe-tag">Daily</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-2">
+          <div class="recipe-img">🥗</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Fresh Salad Bowl</h3>
+            <p class="recipe-desc">Colourful, crisp, and dressed just right. Because beautiful food doesn't always need to be complicated.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 15 mins</span>
+              <span class="recipe-tag">🥦 Fresh</span>
+              <span class="recipe-tag">Light</span>
+            </div>
+          </div>
+        </div>
+        <div class="recipe-card reveal delay-3">
+          <div class="recipe-img">🍪</div>
+          <div class="recipe-body">
+            <h3 class="recipe-name">Chocolate Chip Cookies</h3>
+            <p class="recipe-desc">Crispy edges, gooey centers. The kind of cookies you eat while they're still warm, standing in the kitchen.</p>
+            <div class="recipe-meta">
+              <span class="recipe-tag">⏱ 30 mins</span>
+              <span class="recipe-tag">🍫 Rich</span>
+              <span class="recipe-tag">Crowd Fav</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split section -->
+      <div class="cook-split">
+        <div class="cook-img reveal">
+          <img src="../images/p9.jpg" alt="Jiana cooking vibes"/>
+        </div>
+        <div class="reveal delay-2">
+          <div class="eyebrow">Her Kitchen</div>
+          <h2 class="section-title">Ingredients she<br/><em>always has</em></h2>
+          <div class="divider"></div>
+          <p class="body-text">Every great chef has their pantry essentials — the things that turn ordinary into extraordinary. These are Jiana's.</p>
+          <div class="ingr-list" style="margin-top:28px;">
+            <div class="ingr-item"><span class="ingr-icon">🧄</span>Garlic (always, always garlic)</div>
+            <div class="ingr-item"><span class="ingr-icon">🧅</span>Caramelised onion base</div>
+            <div class="ingr-item"><span class="ingr-icon">🌿</span>Fresh coriander &amp; mint</div>
+            <div class="ingr-item"><span class="ingr-icon">🌶️</span>Green chillies</div>
+            <div class="ingr-item"><span class="ingr-icon">🫚</span>Good olive oil</div>
+            <div class="ingr-item"><span class="ingr-icon">🧂</span>Salt — tasted, adjusted, perfected</div>
+            <div class="ingr-item"><span class="ingr-icon">💛</span>Love, always love</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="reveal" style="padding-bottom:80px;">
+        <div class="quote-block">
+          <p class="quote-text">"Cooking is the closest thing to art where you get to eat the result."</p>
+          <p class="quote-attr">— Jiana's kitchen motto</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-name">Jiana <span>Garani</span></div>
+    <div class="footer-copy">Portfolio · 2025 · Made with ♥</div>
+    <a href="https://instagram.com/_jianaa_" target="_blank" class="nav-ig" style="font-size:.75rem;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @_jianaa_
+    </a>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
